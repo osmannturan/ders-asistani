@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+
+# Gizli anahtar - ASLA paylaşma
+.env
+
+# Ders notları ve onlardan üretilen dosyalar (telif hakkı hocana/yayıncıya ait)
+notlar/
+indeks.json
+indeks.tmp
+.onbellek/
+degerlendirme/
+
+# Diğer
+cikti.txt
+.DS_Store

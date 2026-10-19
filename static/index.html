@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders Asistanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+<body>
+  <div class="uygulama">
+    <!-- ============ SOL PANEL ============ -->
+    <aside class="kenar" id="kenar">
+      <div class="marka">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h13"/><path d="M9 8h6M9 11.5h4"/></svg>
+        </div>
+        <h1>Ders Asistanı</h1>
+      </div>
+
+      <button class="yeni-sohbet" id="yeniSohbet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Yeni sohbet
+      </button>
+
+      <label class="birak" id="birak">
+        <input type="file" id="dosyaSec" accept="application/pdf" multiple hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span><strong>PDF yükle</strong><br>sürükle bırak ya da tıkla</span>
+      </label>
+
+      <div class="bolum-baslik">Notların</div>
+      <ul class="belgeler" id="belgeler"></ul>
+
+      <div class="bolum-baslik">Çalışma araçları</div>
+      <div class="araclar">
+        <select id="aracDosya" aria-label="Hangi ders"><option value="">Tüm notlar</option></select>
+        <div class="arac-dugmeler">
+          <button class="arac" data-arac="ozet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+            Özet
+          </button>
+          <button class="arac" data-arac="quiz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>
+            Quiz
+          </button>
+          <button class="arac" data-arac="kartlar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>
+            Kartlar
+          </button>
+        </div>
+      </div>
+
+      <div class="bolum-baslik" id="gecmisBaslik" hidden>Geçmiş sohbetler</div>
+      <ul class="sohbetler" id="sohbetler"></ul>
+    </aside>
+
+    <!-- ============ SOHBET ============ -->
+    <main class="ana">
+      <header class="ust">
+        <button class="ikon-dugme" id="menuDugme" aria-label="Menü">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="ust-baslik">Ders Asistanı</span>
+        <button class="ikon-dugme" id="ustYeni" aria-label="Yeni sohbet" title="Yeni sohbet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+      </header>
+
+      <div class="akis" id="akis"></div>
+
+      <form class="giris" id="form">
+        <textarea id="soru" rows="1" placeholder="Bir soru sor…" autocomplete="off"></textarea>
+        <div class="giris-alt">
+          <label class="kapsam" title="Hangi notlarda aransın">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/></svg>
+            <select id="kapsam" aria-label="Hangi notlarda aransın"><option value="">Tüm notlar</option></select>
+          </label>
+          <button type="submit" class="gonder" id="gonder" aria-label="Gönder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- ============ KAYNAK PANELİ ============ -->
+    <aside class="kaynak-panel" id="kaynakPanel" aria-hidden="true">
+      <div class="kaynak-ust">
+        <div>
+          <div class="kaynak-dosya" id="kpDosya"></div>
+          <div class="kaynak-sayfa" id="kpSayfa"></div>
+        </div>
+        <button class="ikon-dugme" id="kpKapat" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="kaynak-govde">
+        <a class="kaynak-resim" id="kpResimBag" target="_blank" rel="noopener">
+          <img id="kpResim" alt="Slayt görüntüsü">
+        </a>
+        <div class="kaynak-etiket" id="kpEtiket"></div>
+        <pre class="kaynak-metin" id="kpMetin"></pre>
+      </div>
+    </aside>
+  </div>
+
+  <div class="perde" id="perde"></div>
+  <div class="bildirim" id="bildirim"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
